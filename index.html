@@ -3,61 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Time Value Calc</title>
+    <title>Value Calculator - Is it Worth Your Time?</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
-
-    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
-        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Is it worth the time?</h1>
-        
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-600">Hourly Pay ($)</label>
-                <input type="number" id="wage" class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 25">
-            </div>
-
-            <div>
-                <label class="block text-sm font-medium text-gray-600">Price of Item ($)</label>
-                <input type="number" id="price" class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 150">
-            </div>
-
-            <button onclick="calculate()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-200">
-                Calculate Reality
-            </button>
+<body class="bg-gradient-to-br from-gray-900 to-gray-800 min-h-screen p-4 flex items-center justify-center">
+    <div class="w-full max-w-2xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-black text-white mb-3">Is it Worth Your Time?</h1>
+            <p class="text-xl text-gray-300">Make smarter spending decisions by calculating real cost</p>
         </div>
 
-        <div id="resultArea" class="mt-8 hidden">
-            <div class="p-4 bg-blue-50 rounded-lg border border-blue-100 text-center">
-                <p class="text-gray-600 text-sm uppercase tracking-wide font-semibold">Cost in Life Hours</p>
-                <h2 id="hoursDisplay" class="text-4xl font-black text-blue-600 my-2">0</h2>
-                <p id="comparison" class="text-gray-500 text-sm italic"></p>
+        <!-- Your Details Section -->
+        <div class="bg-slate-800 rounded-2xl p-8 mb-6 shadow-2xl">
+            <h2 class="text-3xl font-bold text-white mb-8 flex items-center gap-3">
+                <span>💰</span> Your Details
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Hourly Pay Input -->
+                <div>
+                    <label class="block text-lg font-semibold text-gray-100 mb-3">💵 Hourly Pay ($)</label>
+                    <input type="number" id="wage" placeholder="42.20" class="w-full p-4 bg-slate-700 border-2 border-slate-600 rounded-lg text-white text-lg font-semibold placeholder-gray-400 focus:border-blue-500 focus:outline-none">
+                    <p class="text-sm text-gray-400 mt-2">📌 Will be remembered</p>
+                </div>
+
+                <!-- Price of Item Input -->
+                <div>
+                    <label class="block text-lg font-semibold text-gray-100 mb-3">🛒 Price of Item ($)</label>
+                    <input type="number" id="price" placeholder="500" class="w-full p-4 bg-slate-700 border-2 border-slate-600 rounded-lg text-white text-lg font-semibold placeholder-gray-400 focus:border-blue-500 focus:outline-none">
+                </div>
+
+                <!-- Calculate Button -->
+                <button onclick="calculate()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl py-4 rounded-lg transition duration-200 flex items-center justify-center gap-3 mt-8">
+                    ⚡ Calculate Reality
+                </button>
             </div>
+
+            <!-- Hourly Rate Display -->
+            <div id="rateDisplay" class="hidden mt-8 bg-slate-700 rounded-lg p-6 text-center border-l-4 border-blue-500">
+                <p class="text-gray-300 text-sm font-semibold mb-2">Your Hourly Rate</p>
+                <p id="rateValue" class="text-4xl font-black text-blue-400">$0.00/hr</p>
+            </div>
+        </div>
+
+        <!-- Cost in Hours Section -->
+        <div id="resultArea" class="hidden bg-blue-100 rounded-2xl p-8 mb-6 border-4 border-blue-300 shadow-2xl">
+            <div class="text-center">
+                <p class="text-blue-600 text-lg font-bold uppercase tracking-widest mb-3">⏱️ COST IN HOURS</p>
+                <h2 id="hoursDisplay" class="text-7xl font-black text-blue-600 my-4">0 hrs</h2>
+                <p id="comparison" class="text-gray-700 text-lg font-semibold italic"></p>
+            </div>
+
+            <!-- Work Days/Weeks Breakdown -->
+            <div class="grid grid-cols-2 gap-4 mt-8">
+                <div class="bg-slate-700 rounded-lg p-4 text-center">
+                    <p class="text-gray-400 text-sm font-semibold mb-2">Work Days</p>
+                    <p id="workDays" class="text-3xl font-black text-white">0</p>
+                </div>
+                <div class="bg-slate-700 rounded-lg p-4 text-center">
+                    <p class="text-gray-400 text-sm font-semibold mb-2">Work Weeks</p>
+                    <p id="workWeeks" class="text-3xl font-black text-white">0</p>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-slate-700 rounded-lg p-4 text-center">
+                <p id="statement" class="text-white font-bold text-lg"></p>
+            </div>
+        </div>
+
+        <!-- Future Self Section -->
+        <div class="bg-amber-100 rounded-2xl p-8 mb-6 border-4 border-amber-300 shadow-2xl">
+            <p class="text-amber-900 text-2xl font-black mb-3">💭 FUTURE SELF</p>
+            <p class="text-amber-900 text-xl font-bold">Will your future self be grateful or regretful?</p>
+        </div>
+
+        <!-- Pro Tips Section -->
+        <div class="bg-purple-200 rounded-2xl p-8 shadow-2xl">
+            <p class="text-purple-900 text-xl font-bold mb-4">💡 Pro Tips</p>
+            <p class="text-purple-900 text-lg font-semibold leading-relaxed">
+                Remember: this calculator shows the <strong>opportunity cost</strong> of your purchase. If you spend $500 on something when you earn $42/hour, you're trading 11.9 hours of your life for it. Is that worth it to you? Consider not just the money, but also your time, energy, and happiness. Sometimes the best purchases are those that give you more free time and less stress!
+            </p>
         </div>
     </div>
 
     <script>
+        // Load saved wage on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedWage = localStorage.getItem('hourlyWage');
+            if (savedWage) {
+                document.getElementById('wage').value = savedWage;
+                updateRateDisplay();
+            }
+        });
+
         function calculate() {
             const wage = parseFloat(document.getElementById('wage').value);
             const price = parseFloat(document.getElementById('price').value);
             const resultArea = document.getElementById('resultArea');
             const hoursDisplay = document.getElementById('hoursDisplay');
             const comparison = document.getElementById('comparison');
+            const workDaysEl = document.getElementById('workDays');
+            const workWeeksEl = document.getElementById('workWeeks');
+            const statementEl = document.getElementById('statement');
 
             if (wage > 0 && price > 0) {
-                const hours = (price / wage).toFixed(1);
-                
+                // Save wage for next time
+                localStorage.setItem('hourlyWage', wage);
+                updateRateDisplay();
+
+                const hours = price / wage;
+                const workDays = (hours / 8).toFixed(2);
+                const workWeeks = (hours / 40).toFixed(2);
+
                 resultArea.classList.remove('hidden');
-                hoursDisplay.innerText = `${hours} hrs`;
-                
-                // Adding a bit of wit to the result
-                if (hours > 40) comparison.innerText = "That's over a full work week!";
-                else if (hours > 8) comparison.innerText = "That's more than a full day of work.";
-                else comparison.innerText = "Less than a day's work. Not bad!";
+                hoursDisplay.innerText = `${hours.toFixed(1)} hrs`;
+                workDaysEl.innerText = workDays;
+                workWeeksEl.innerText = workWeeks;
+
+                // Comparison message
+                if (hours > 40) {
+                    comparison.innerText = "That's over a full work week!";
+                    statementEl.innerText = "That's more than a full work week of your life.";
+                } else if (hours > 8) {
+                    comparison.innerText = "That's more than a full day of work.";
+                    statementEl.innerText = "That's more than a full day of work.";
+                } else if (hours > 1) {
+                    comparison.innerText = "That's a few hours of your time.";
+                    statementEl.innerText = "That's several hours of your time.";
+                } else {
+                    comparison.innerText = "Less than an hour of work. Pretty quick!";
+                    statementEl.innerText = "Less than an hour of work.";
+                }
             } else {
                 alert("Please enter valid numbers for both fields.");
             }
         }
+
+        function updateRateDisplay() {
+            const wage = parseFloat(document.getElementById('wage').value);
+            const rateDisplay = document.getElementById('rateDisplay');
+            const rateValue = document.getElementById('rateValue');
+
+            if (wage > 0) {
+                rateDisplay.classList.remove('hidden');
+                rateValue.innerText = `$${wage.toFixed(2)}/hr`;
+            }
+        }
+
+        // Allow Enter key to calculate
+        document.getElementById('wage').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculate();
+        });
+        document.getElementById('price').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculate();
+        });
     </script>
 </body>
 </html>
